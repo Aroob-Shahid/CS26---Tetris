@@ -1,4 +1,7 @@
 // Roll number: BSCS26044
+// Build and run
+// g++ tetris.cpp game.cpp draw.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+// ./tetris_app.exe
 #include "helper.h"
 #include "game.h"
 #include "draw.h"

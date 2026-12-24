@@ -1,6 +1,7 @@
 // Roll number: BSCS26044
-// Build and run: g++ -std=c++17 tests.cpp game.cpp draw.cpp -o tests && ./tests
-
+// Build and run
+// g++ tetris.cpp game.cpp draw.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+// ./tetris_app.exe
 #include <iostream>
 #include <cstdlib>
 #include <cmath>
