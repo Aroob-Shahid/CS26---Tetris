@@ -1,0 +1,5 @@
+tetris_app
+tests
+*.exe
+*.o
+.DS_Store
