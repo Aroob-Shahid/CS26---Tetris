@@ -1,6 +1,7 @@
 // Roll number: BSCS26044
 #include "game.h"
 #include <cstdlib>
+#include <fstream>
 using namespace std;
 
 // Indexed by piece type. Index 0 is EMPTY, so it is never used.
@@ -224,4 +225,17 @@ void update(Game& g, double now) {
     // Only one row per call, so a frozen window does not make the piece jump.
     if (!try_move(g, 1, 0)) lock_piece(g, now);
     g.last_fall = now;
+}
+
+int load_best(const char filename[]) {
+    ifstream file(filename);
+    int best;
+    if (!(file >> best) || best < 0) return 0;
+    return best;
+}
+
+bool save_best(const char filename[], int best) {
+    ofstream file(filename);
+    file << best << endl;
+    return file.good();
 }

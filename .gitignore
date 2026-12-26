@@ -3,3 +3,4 @@ tests
 *.exe
 *.o
 .DS_Store
+highscore.txt

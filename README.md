@@ -23,7 +23,7 @@ Read `manual/manual.pdf` for the full project description.
 | `picture.h` | The `Picture` struct that the window shows. You may change and extend it. |
 | `helper.h`, `helper.cpp` | Helper functions for the window, keyboard, mouse and time. **Do not change these.** |
 | `tetris.cpp` | `main()`: the window loop and the keyboard controls. |
-| `game.h`, `game.cpp` | The rules: pieces, moving, rotating, falling, clearing lines, score and levels. No drawing or keyboard here. |
+| `game.h`, `game.cpp` | The rules: pieces, moving, rotating, falling, clearing lines, score, levels and the high score file. No drawing or keyboard here. |
 | `draw.h`, `draw.cpp` | Draws the board, pieces, side panel, text and messages into the `Picture`. |
 | `tests.cpp` | Checks the rules and the drawing without opening a window. |
 
@@ -151,7 +151,7 @@ will lose these marks.
 - Moving, rotating and falling, with checks for the walls, the floor and the locked pieces
 - Full lines are cleared, and the score depends on how many lines are cleared at once and on the level
 - The level goes up every 10 lines and the pieces fall faster
-- Side panel with the score, lines, level, next piece and controls
+- Side panel with the score, best score, lines, level, next piece and controls
 - Menu, pause and game over screens
 - Tests for the rules in `tests.cpp`
 
@@ -160,11 +160,12 @@ will lose these marks.
 - Ghost piece: an outline shows where the piece will land
 - Hard drop with Space
 - Pause
+- High score: kept in `highscore.txt` after the game is closed
 - 7-bag random pieces: every piece comes once in each group of 7
 
 **Known problems / things that do not work:**
 
 - There is no hold piece
 - There is no sound
-- The high score is not saved
+- The high score is saved in the folder the game is started from, so starting it from another folder begins at 0
 - Rotation near a wall only tries simple sideways shifts, not the official rotation system

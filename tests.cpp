@@ -5,6 +5,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <cmath>
+#include <cstdio>
+#include <fstream>
 #include "game.h"
 #include "draw.h"
 using namespace std;
@@ -50,7 +52,7 @@ bool same_game(const Game& a, const Game& b) {
         if (a.bag[i] != b.bag[i]) return false;
     return same_board(a, b) && same_piece(a.current, b.current) && same_piece(a.next, b.next)
         && a.bag_used == b.bag_used && a.score == b.score && a.lines == b.lines
-        && a.level == b.level && a.last_fall == b.last_fall && a.state == b.state;
+        && a.level == b.level && a.best == b.best && a.last_fall == b.last_fall && a.state == b.state;
 }
 
 // The rotation rule, written again here so the game's own version is checked.
@@ -855,6 +857,7 @@ void test_draw_game() {
     check(ok, "a piece above the top is not drawn outside the board");
 
     g.score = 2147483647;
+    g.best = 2147483647;
     g.lines = 2147483647;
     g.level = 214748365;
     for (int i = 0; i < 4; i++) {
@@ -863,6 +866,35 @@ void test_draw_game() {
         draw_game(img, g);
         check(outside_untouched(img, WINDOW_W, WINDOW_H, 77), "very large numbers stay inside the window");
     }
+}
+
+void test_best_score() {
+    const char name[] = "test_best.tmp";
+    remove(name);
+    check(load_best(name) == 0, "a missing high score file gives 0");
+    check(save_best(name, 1234) && load_best(name) == 1234, "the high score is saved and loaded");
+    check(save_best(name, 7) && load_best(name) == 7, "saving replaces the old file");
+
+    const char* damaged[4] = {"", "abc", "-5", "99999999999999"};
+    for (int i = 0; i < 4; i++) {
+        ofstream file(name);
+        file << damaged[i];
+        file.close();
+        check(load_best(name) == 0, "a damaged high score file gives 0");
+    }
+    remove(name);
+    check(!save_best("no_such_folder/best.txt", 5), "saving reports a file it cannot write");
+
+    Game g;
+    check(g.best == 0, "the high score starts at 0");
+    g.best = 500;
+    start_game(g, 0);
+    check(g.best == 500 && g.score == 0, "a new game keeps the high score");
+
+    draw_game(img, g);
+    g.best = 501;
+    draw_game(img2, g);
+    check(different_pixels() > 0, "the high score is drawn");
 }
 
 int main() {
@@ -885,6 +917,7 @@ int main() {
     test_draw_rect();
     test_draw_text();
     test_draw_game();
+    test_best_score();
 
     cout << passed << " passed, " << failed << " failed" << endl;
     if (failed > 0) return 1;

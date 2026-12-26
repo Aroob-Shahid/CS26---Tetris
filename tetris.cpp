@@ -7,6 +7,8 @@
 #include "draw.h"
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
+using namespace std;
 
 const int KEY_SPACE = 32;
 const int KEY_ESC = 256;
@@ -18,6 +20,8 @@ const int KEY_UP = 265;
 
 const double FIRST_REPEAT = 0.17;   // seconds a move key is held before it repeats
 const double NEXT_REPEAT = 0.05;    // seconds between repeats
+
+const char BEST_FILE[] = "highscore.txt";
 
 Picture img;
 Game game;   // global, so it starts as all zeros: state MENU
@@ -64,8 +68,18 @@ static void play_keys(double now) {
     }
 }
 
+static int saved_best = 0;      // the best score that is already in the file
+
+static void store_best() {
+    if (game.best == saved_best) return;
+    if (!save_best(BEST_FILE, game.best)) cout << "Could not save the high score\n";
+    saved_best = game.best;
+}
+
 int main() {
     srand(time(0));
+    game.best = load_best(BEST_FILE);
+    saved_best = game.best;
     draw_game(img, game);   // sets the picture size before the window opens
 
     while (display(img, 60)) {
@@ -86,9 +100,12 @@ int main() {
         }
 
         update(game, now);
+        if (game.score > game.best) game.best = game.score;
+        if (game.state == GAME_OVER) store_best();
         draw_game(img, game);
     }
 
+    store_best();   // also when the player quits in the middle of a game
     return 0;
 }
 

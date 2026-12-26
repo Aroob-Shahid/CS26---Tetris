@@ -37,6 +37,7 @@ struct Game {
     int score;
     int lines;
     int level;          // starts at 1, goes up every 10 lines
+    int best = 0;       // highest score so far, start_game keeps it
     double last_fall;   // time of the last gravity step
     State state;
 };
@@ -58,5 +59,8 @@ int ghost_row(const Game& g);               // value of current.row if it droppe
 int clear_lines(Game& g);                   // removes full rows, returns how many (no scoring)
 int line_score(int count, int level);       // 40, 100, 300, 1200 for 1 to 4 lines, times level
 double fall_delay(int level);               // seconds per row
+
+int load_best(const char filename[]);               // 0 if the file is missing or damaged
+bool save_best(const char filename[], int best);    // false if the file could not be written
 
 #endif

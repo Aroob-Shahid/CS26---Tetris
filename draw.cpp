@@ -196,14 +196,16 @@ static void draw_next(Picture& img, const Piece& p, int box_x, int box_y, int bo
 static void draw_panel(Picture& img, const Game& g) {
     draw_text(img, PANEL_X, 20, "SCORE", 2, 150, 156, 180);
     draw_number(img, PANEL_X, 40, g.score, 3);
-    draw_text(img, PANEL_X, 82, "LINES", 2, 150, 156, 180);
-    draw_number(img, PANEL_X, 102, g.lines, 3);
-    draw_text(img, PANEL_X, 144, "LEVEL", 2, 150, 156, 180);
-    draw_number(img, PANEL_X, 164, g.level, 3);
-    draw_text(img, PANEL_X, 210, "NEXT", 2, 150, 156, 180);
-    draw_next(img, g.next, PANEL_X, 232, PANEL_W, 110);
-    draw_text(img, PANEL_X, 380, "CONTROLS", 2, 240, 200, 60);
-    draw_controls(img, PANEL_X, 412);
+    draw_text(img, PANEL_X, 82, "BEST", 2, 150, 156, 180);
+    draw_number(img, PANEL_X, 102, g.best, 3);
+    draw_text(img, PANEL_X, 144, "LINES", 2, 150, 156, 180);
+    draw_number(img, PANEL_X, 164, g.lines, 3);
+    draw_text(img, PANEL_X, 206, "LEVEL", 2, 150, 156, 180);
+    draw_number(img, PANEL_X, 226, g.level, 3);
+    draw_text(img, PANEL_X, 268, "NEXT", 2, 150, 156, 180);
+    draw_next(img, g.next, PANEL_X, 290, PANEL_W, 100);
+    draw_text(img, PANEL_X, 410, "CONTROLS", 2, 240, 200, 60);
+    draw_controls(img, PANEL_X, 438);
 }
 
 static void draw_menu(Picture& img) {
